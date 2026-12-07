@@ -131,7 +131,7 @@ details.rev p{margin:8px 0 0;font-size:14.5px}
 <script>
 (function(){
 "use strict";
-var BUILD="2026-12-06 20:10";
+var BUILD="2026-12-06 21:21";
 var KEY="c2440.app.v1";
 var L="ABCDE";var NU=27,NL=24;
 var CH={"1":"Introduction: why Alexander is hard to know","2":"Greece 480–404 and Persia","3":"Greece 404–359 and Macedonia","4":"Philip II","5":"Young Alexander (356–338)","6":"The sources (\"a really important lecture\")","7":"Philip's murder (336)","8":"Alexander and the Greeks I","9":"Invasion and the Granicus (334)","10":"From Granicus to Issus (334–333)","11":"From Issus to Gaugamela (333–331)","12":"Alexander as commander: Gaugamela (1 Oct 331)","13":"Darius' death, Bactria and Sogdiana (331–327)","14":"Problems at court (330–327)","15":"Invasion of India (327–326)","16":"Mutiny at the Hyphasis and the march back (326–324)","17":"The last phase (325–323)","18":"Alexander and the Greeks II (thematic)","19":"Alexander and the Persians; his kingship","20":"The deification question","21":"Alexander's sexuality","22":"The Successors and the Hellenistic Age","23":"Legend and legacy","24":"How to understand and assess Alexander","25":"Prep sheet: dates","26":"Prep sheet: terms","27":"Maps"};
@@ -332,7 +332,7 @@ function obSave(){try{localStorage.setItem(OKEY,JSON.stringify(OB));}catch(e){}}
 function payload(R,final){
   var items=[],ok=0;
   R.ids.forEach(function(id){var a=R.ans[id],q=BY[id];if(!a||!q)return;var c=a.c===q.a;if(c)ok++;items.push({id:id,chosen:L[a.c],correct:c,guess:!!a.g});});
-  var o={v:1,app:"c2440",test:false,kind:final?"final":"progress",rid:R.started,label:R.label,mode:R.mode,ts:new Date().toISOString(),build:BUILD,answered:items.length,of:R.ids.length,right:ok,code:code(R),items:items};
+  var o={v:1,app:"c2440",test:!!(navigator.webdriver),kind:final?"final":"progress",rid:R.started,label:R.label,mode:R.mode,ts:new Date().toISOString(),build:BUILD,answered:items.length,of:R.ids.length,right:ok,code:code(R),items:items};
   var s=JSON.stringify(o);
   if(s.length>3800){delete o.items;o.items_omitted=true;s=JSON.stringify(o);}
   return s;
@@ -604,7 +604,7 @@ window.addEventListener("online",function(){flush();});
 window.addEventListener("pagehide",function(){flush();});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
 setTimeout(flush,800);
-window.__c2440={state:function(){return S;},storeOK:function(){return storeOK;},bank:BANK,lessons:LESSONS,outbox:function(){return OB;},flush:flush,sendUrl:SEND_URL,render:render};
+window.__c2440={state:function(){return S;},storeOK:function(){return storeOK;},bank:BANK,lessons:LESSONS,outbox:function(){return OB;},flush:flush,sendUrl:SEND_URL,render:render,payload:payload};
 })();
 </script>
 </body>
